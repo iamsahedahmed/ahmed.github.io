@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahed Ahmed | Software &amp; Web Developer</title>
+<meta name="description" content="Portfolio of Sahed Ahmed, software and web developer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f5f8; --surface:#ffffff; --ink:#101b30; --muted:#56627a; --line:#d5dce6;
+  --accent:#2447f5; --accent-ink:#ffffff; --mark:#ffe14d;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0c1220;--surface:#141c30;--ink:#eaf0fb;--muted:#9aa7c0;--line:#27324c;--accent:#7b93ff;--accent-ink:#0c1220;--mark:#5a4d00}
+}
+:root[data-theme="dark"]{--bg:#0c1220;--surface:#141c30;--ink:#eaf0fb;--muted:#9aa7c0;--line:#27324c;--accent:#7b93ff;--accent-ink:#0c1220;--mark:#5a4d00}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.5rem}
+header.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font:800 1.15rem var(--display);text-decoration:none}
+.nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;align-items:center}
+.nav a{text-decoration:none;font-size:.95rem;color:var(--muted)}
+.nav a:hover{color:var(--ink)}
+#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:.25rem .7rem;cursor:pointer;font:inherit;font-size:.85rem}
+@media (max-width:640px){.nav li.hide-sm{display:none}}
+
+.hero{padding:6rem 0 4.5rem}
+.hero h1{font:800 clamp(2.8rem,9vw,6rem)/.98 var(--display);letter-spacing:-.035em;margin:0 0 1.5rem}
+.hero h1 span{background:linear-gradient(transparent 62%,var(--mark) 62%)}
+.hero p.lead{max-width:34rem;font-size:1.2rem;color:var(--muted);margin:0 0 2rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-block;padding:.75rem 1.3rem;border-radius:8px;font-weight:500;text-decoration:none;border:1px solid var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-1px)}
+.btn{transition:transform .15s}
+.now{margin-top:3rem;display:inline-flex;gap:.6rem;align-items:center;font-size:.95rem;color:var(--muted)}
+.dot{width:.6rem;height:.6rem;border-radius:50%;background:#1fb765;box-shadow:0 0 0 4px rgba(31,183,101,.2)}
+
+section{padding:4.5rem 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(1.8rem,4vw,2.5rem)/1.1 var(--display);letter-spacing:-.02em;margin:0 0 2rem}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:3rem}
+@media (max-width:760px){.about{grid-template-columns:1fr}}
+.facts{margin:0;padding:0;list-style:none;border-left:3px solid var(--accent);padding-left:1.2rem;display:grid;gap:.9rem}
+.facts b{display:block;font:700 1rem var(--display)}
+.facts span{color:var(--muted);font-size:.95rem}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem}
+.skills h3{font:700 1.05rem var(--display);margin:0 0 .6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:.2rem .6rem;font-size:.9rem}
+
+.projects{display:grid;gap:1.25rem}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.6rem;display:grid;grid-template-columns:1fr auto;gap:.5rem 1.5rem}
+@media (max-width:640px){.project{grid-template-columns:1fr}}
+.project h3{font:700 1.35rem var(--display);margin:0}
+.project p{margin:.3rem 0 .8rem;color:var(--muted);max-width:42rem}
+.links{display:flex;gap:1rem;align-items:start;font-size:.95rem}
+.links a{color:var(--accent);font-weight:500}
+
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 2.2rem 1.8rem}
+.timeline li::before{content:"";position:absolute;left:-7px;top:.55rem;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.timeline h3{font:700 1.15rem var(--display);margin:0}
+.timeline .when{color:var(--muted);font-size:.9rem}
+.timeline p{margin:.4rem 0 0;max-width:42rem}
+
+.contact p{max-width:34rem;color:var(--muted);font-size:1.15rem}
+.mail{font:800 clamp(1.5rem,5vw,2.6rem) var(--display);letter-spacing:-.02em;word-break:break-all}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top">Sahed Ahmed</a>
+  <nav aria-label="Main"><ul>
+    <li class="hide-sm"><a href="#about">About</a></li>
+    <li class="hide-sm"><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li class="hide-sm"><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><button id="theme" aria-label="Toggle dark mode">Theme</button></li>
+  </ul></nav>
+</div></header>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <h1>I build web software that <span>works</span> and lasts.</h1>
+    <p class="lead" id="tagline"></p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">See my work</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+    <div class="now"><i class="dot"></i><span id="status"></span></div>
+  </div>
+</div>
+
+<section id="about"><div class="wrap about">
+  <div>
+    <h2>About</h2>
+    <div id="aboutText"></div>
+  </div>
+  <ul class="facts" id="facts"></ul>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="skills" id="skillGrid"></div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Selected projects</h2>
+  <div class="projects" id="projectList"></div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <ol class="timeline" id="expList"></ol>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p>Have a project or a role in mind? Send me a message and I will reply within two working days.</p>
+  <a class="mail" id="mailLink"></a>
+  <div class="btns" style="margin-top:1.5rem" id="socials"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">&copy; <span id="year"></span> <span id="footName"></span>. Built with plain HTML, CSS and JavaScript.</div></footer>
+
+<script>
+/* ============ EDIT ONLY THIS BLOCK ============
+   Anything in [BRACKETS] is a placeholder. LinkedIn blocks automated
+   access, so replace these with the details from your profile. */
+const SITE = {
+  name: "Sahed Ahmed",
+  tagline: "[Your role, e.g. Full-stack developer] with [X] years of experience in [your main stack]. I turn requirements into fast, maintainable products.",
+  status: "[Open to freelance work / Open to full-time roles]",
+  about: [
+    "[Paragraph 1: who you are and what you build.]",
+    "[Paragraph 2: how you work, what you care about, what you are learning now.]"
+  ],
+  facts: [
+    { k: "Based in", v: "Sylhet, Bangladesh" },
+    { k: "Focus", v: "[e.g. Web apps, APIs, performance]" },
+    { k: "Languages", v: "[e.g. Bengali, English]" }
+  ],
+  skills: {
+    "Frontend": ["HTML", "CSS", "JavaScript", "[React]", "[Next.js]"],
+    "Backend": ["[Node.js]", "[PHP / Laravel]", "[Python]", "REST APIs"],
+    "Data & Tools": ["[MySQL]", "[PostgreSQL]", "Git", "GitHub", "[Docker]"]
+  },
+  projects: [
+    { title: "[Project name]", text: "[One or two sentences: the problem, what you built, the result.]", tags: ["[Stack]", "[Stack]"], live: "#", code: "https://github.com/[username]/[repo]" },
+    { title: "[Project name]", text: "[One or two sentences: the problem, what you built, the result.]", tags: ["[Stack]", "[Stack]"], live: "#", code: "https://github.com/[username]/[repo]" },
+    { title: "[Project name]", text: "[One or two sentences: the problem, what you built, the result.]", tags: ["[Stack]", "[Stack]"], live: "", code: "https://github.com/[username]/[repo]" }
+  ],
+  experience: [
+    { role: "[Job title]", org: "[Company]", when: "[2023 to Present]", text: "[Main responsibilities and one measurable result.]" },
+    { role: "[Job title]", org: "[Company]", when: "[2021 to 2023]", text: "[Main responsibilities and one measurable result.]" }
+  ],
+  email: "[you@example.com]",
+  links: [
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/sahed-ahmed-b93bb5251/" },
+    { label: "GitHub", url: "https://github.com/[username]" }
+  ]
+};
+/* ============ END EDIT BLOCK ============ */
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+$("tagline").textContent = SITE.tagline;
+$("status").textContent = SITE.status;
+SITE.about.forEach(t => $("aboutText").appendChild(el("p", "", t)));
+SITE.facts.forEach(f => { const li = el("li"); li.append(el("b", "", f.k), el("span", "", f.v)); $("facts").appendChild(li); });
+
+Object.entries(SITE.skills).forEach(([group, items]) => {
+  const d = el("div"); d.appendChild(el("h3", "", group));
+  const c = el("div", "chips"); items.forEach(s => c.appendChild(el("span", "chip", s)));
+  d.appendChild(c); $("skillGrid").appendChild(d);
+});
+
+SITE.projects.forEach(p => {
+  const a = el("article", "project"), body = el("div");
+  body.append(el("h3", "", p.title), el("p", "", p.text));
+  const c = el("div", "chips"); p.tags.forEach(t => c.appendChild(el("span", "chip", t))); body.appendChild(c);
+  const l = el("div", "links");
+  if (p.live) { const x = el("a", "", "Live demo"); x.href = p.live; x.target = "_blank"; x.rel = "noopener"; l.appendChild(x); }
+  if (p.code) { const x = el("a", "", "Source code"); x.href = p.code; x.target = "_blank"; x.rel = "noopener"; l.appendChild(x); }
+  a.append(body, l); $("projectList").appendChild(a);
+});
+
+SITE.experience.forEach(x => {
+  const li = el("li"); li.append(el("h3", "", x.role + ", " + x.org), el("div", "when", x.when), el("p", "", x.text));
+  $("expList").appendChild(li);
+});
+
+const m = $("mailLink"); m.textContent = SITE.email; m.href = "mailto:" + SITE.email;
+SITE.links.forEach(s => { const a = el("a", "btn", s.label); a.href = s.url; a.target = "_blank"; a.rel = "noopener"; $("socials").appendChild(a); });
+$("year").textContent = new Date().getFullYear();
+$("footName").textContent = SITE.name;
+
+$("theme").addEventListener("click", () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+});
+</script>
+</body>
+</html>
